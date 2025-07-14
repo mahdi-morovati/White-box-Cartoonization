@@ -44,6 +44,34 @@
 - NVIDIA GPU + CUDA CuDNN for performance
 - Inference code: Linux, Windows and MacOS
 
+**My own requirements**
+
+    
+    Name: tensorflow
+    Version: 1.15.0
+
+    Name: numpy
+    Version: 1.18.5
+
+    Name: opencv-python
+    Version: 4.4.0.46
+
+    python --version
+    Python 3.7.9
+
+------
+
+    python3.7 -m venv env
+    cd env/Scripts/activate
+
+    pip install --upgrade pip
+    pip install tensorflow==1.15.0
+    pip install opencv-python numpy
+
+
+
+
+
 
 ## How To Use
 

@@ -1,0 +1,6 @@
+test_code/test_images/
+test_code/videos/
+test_code/__pycache__
+venv/
+.idea/
+test_code/cartoonized_images/

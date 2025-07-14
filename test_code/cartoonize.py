@@ -1,7 +1,7 @@
 import os
 import cv2
 import numpy as np
-import tensorflow as tf 
+import tensorflow as tf
 import network
 import guided_filter
 from tqdm import tqdm
@@ -20,7 +20,7 @@ def resize_crop(image):
     h, w = (h//8)*8, (w//8)*8
     image = image[:h, :w, :]
     return image
-    
+
 
 def cartoonize(load_folder, save_folder, model_path):
     input_photo = tf.placeholder(tf.float32, [1, None, None, 3])
@@ -30,7 +30,7 @@ def cartoonize(load_folder, save_folder, model_path):
     all_vars = tf.trainable_variables()
     gene_vars = [var for var in all_vars if 'generator' in var.name]
     saver = tf.train.Saver(var_list=gene_vars)
-    
+
     config = tf.ConfigProto()
     config.gpu_options.allow_growth = True
     sess = tf.Session(config=config)
@@ -54,15 +54,14 @@ def cartoonize(load_folder, save_folder, model_path):
             print('cartoonize {} failed'.format(load_path))
 
 
-    
+
 
 if __name__ == '__main__':
-    model_path = 'saved_models'
-    load_folder = 'test_images'
-    save_folder = 'cartoonized_images'
+    model_path = 'test_code/saved_models'
+    load_folder = 'test_code/test_images'
+    save_folder = 'test_code/cartoonized_images'
     if not os.path.exists(save_folder):
         os.mkdir(save_folder)
     cartoonize(load_folder, save_folder, model_path)
-    
 
-    
+
